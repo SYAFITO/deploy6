@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyWebsite 20230140098</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --bg-body: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: white;
+            padding: 12px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-right: 15px;
+            border-right: 1px solid #e2e8f0;
+        }
+
+        .user-name {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .profile-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            object-fit: cover;
+            border: 2px solid var(--primary);
+            padding: 2px;
+        }
+
+        .logout-btn {
+            background: #fee2e2;
+            color: #ef4444;
+            padding: 8px 16px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #fecaca;
+            transform: translateY(-1px);
+        }
+
+        /* CONTENT CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 25px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 30px;
+        }
+
+        .title-section h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .title-section p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 20px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        /* TABLE CARD */
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #f8fafc;
+        }
+
+        th {
+            text-align: left;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            padding: 18px 25px;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 16px 25px;
+            font-size: 14px;
+            color: #334155;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fcfdfe;
+        }
+
+        /* BADGE */
+        .badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .laki {
+            background: #eff6ff;
+            color: #2563eb;
+        }
+
+        .perempuan {
+            background: #fff1f2;
+            color: #e11d48;
+        }
+
+        /* EMPTY STATE */
+        .empty-box {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-box img {
+            width: 160px;
+            margin-bottom: 20px;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        .empty-box div {
+            color: var(--text-muted);
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+            .navbar { padding: 12px 20px; }
+            .user-name { display: none; }
+            .user-info { border: none; padding: 0; }
+            .header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            .btn-add { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-logo">My Dashboard</div>
+
+    <div class="nav-right">
+        <div class="user-info">
+            <span class="user-name">Hello, Admin</span>
+            <img src="/images/foto.jpeg" class="profile-img" alt="Foto Saya">
+        </div>
+        <a th:href="@{/logout}" class="logout-btn">Logout</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <div class="header">
+        <div class="title-section">
+            <h1>Data Mahasiswa</h1>
+            <p>Kelola informasi mahasiswa aktif di sini.</p>
+        </div>
+        <a th:href="@{/form}" class="btn-add">
+            <span>+</span> Tambah Mahasiswa
+        </a>
+    </div>
+
+    <div class="card">
+        <table>
+            <thead>
+            <tr>
+                <th>No</th>
+                <th>Nama Lengkap</th>
+                <th>NIM</th>
+                <th>Gender</th>
+                <th>Program Studi</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:if="${#lists.isEmpty(userList)}">
+                <td colspan="5">
+                    <div class="empty-box">
+                        <img src="/images/empty.png" alt="Kosong">
+                        <div>Opps! Belum ada data mahasiswa terdaftar.</div>
+                    </div>
+                </td>
+            </tr>
+
+            <tr th:each="user, stat : ${userList}">
+                <td style="font-weight: 600; color: #94a3b8;" th:text="${stat.index + 1}"></td>
+                <td style="font-weight: 500;" th:text="${user.nama}"></td>
+                <td th:text="${user.nim}"></td>
+                <td>
+                    <span th:class="${user.jenisKelamin == 'Laki-laki'} ? 'badge laki' : 'badge perempuan'"
+                          th:text="${user.jenisKelamin}"></span>
+                </td>
+                <td th:text="${user.jurusan}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+</body>
+</html>

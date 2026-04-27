@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Aku Website 20230140098</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Poppins',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background: linear-gradient(135deg,#0f172a,#1e3a8a,#06b6d4);
+            padding:20px;
+        }
+
+        /* CARD */
+        .container{
+            width:100%;
+            max-width:1100px;
+            min-height:650px;
+            display:flex;
+            border-radius:25px;
+            overflow:hidden;
+            background:rgba(255,255,255,0.12);
+            backdrop-filter: blur(18px);
+            box-shadow:0 20px 60px rgba(0,0,0,0.25);
+        }
+
+        /* LEFT SIDE */
+        .left{
+            width:55%;
+            position:relative;
+            background:url('/.image/foto.jpeg') center/cover no-repeat;
+        }
+
+        .left::before{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(to top right,rgba(15,23,42,.85),rgba(37,99,235,.55));
+        }
+
+        .left-content{
+            position:absolute;
+            z-index:2;
+            bottom:50px;
+            left:40px;
+            right:40px;
+            color:white;
+        }
+
+        .left-content h1{
+            font-size:42px;
+            font-weight:700;
+            margin-bottom:15px;
+            line-height:1.2;
+        }
+
+        .left-content p{
+            font-size:15px;
+            line-height:1.8;
+            color:rgba(255,255,255,0.9);
+            max-width:450px;
+        }
+
+        .quote-box{
+            margin-top:25px;
+            padding:18px;
+            border-radius:16px;
+            background:rgba(255,255,255,0.12);
+            border:1px solid rgba(255,255,255,0.18);
+            font-size:14px;
+        }
+
+        /* RIGHT SIDE */
+        .right{
+            width:45%;
+            background:white;
+            padding:60px 45px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .form-box{
+            width:100%;
+            max-width:360px;
+        }
+
+        .logo{
+            width:55px;
+            height:55px;
+            border-radius:14px;
+            background:linear-gradient(135deg,#2563eb,#06b6d4);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            color:white;
+            font-size:24px;
+            margin-bottom:20px;
+        }
+
+        .form-box h2{
+            font-size:30px;
+            font-weight:700;
+            color:#0f172a;
+        }
+
+        .sub{
+            font-size:14px;
+            color:#64748b;
+            margin:10px 0 30px;
+        }
+
+        label{
+            display:block;
+            font-size:14px;
+            font-weight:500;
+            margin-bottom:8px;
+            color:#334155;
+        }
+
+        .input-group{
+            margin-bottom:18px;
+        }
+
+        input{
+            width:100%;
+            padding:14px 16px;
+            border-radius:12px;
+            border:1px solid #dbe2ea;
+            background:#f8fafc;
+            font-size:14px;
+            transition:.3s;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#2563eb;
+            background:white;
+            box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+        }
+
+        button{
+            width:100%;
+            border:none;
+            padding:14px;
+            border-radius:12px;
+            background:linear-gradient(135deg,#2563eb,#06b6d4);
+            color:white;
+            font-size:15px;
+            font-weight:600;
+            cursor:pointer;
+            transition:.3s;
+            margin-top:10px;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+            box-shadow:0 12px 25px rgba(37,99,235,.25);
+        }
+
+        .error{
+            background:#fee2e2;
+            color:#b91c1c;
+            padding:12px;
+            border-radius:10px;
+            font-size:13px;
+            margin-bottom:18px;
+            border:1px solid #fecaca;
+        }
+
+        .footer-text{
+            text-align:center;
+            margin-top:20px;
+            font-size:13px;
+            color:#94a3b8;
+        }
+
+        /* MOBILE */
+        @media(max-width:900px){
+            .container{
+                flex-direction:column;
+                min-height:auto;
+            }
+
+            .left,
+            .right{
+                width:100%;
+            }
+
+            .left{
+                min-height:280px;
+            }
+
+            .right{
+                padding:40px 25px;
+            }
+
+            .left-content h1{
+                font-size:30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LEFT -->
+    <div class="left" th:style="'background: url(' + @{/images/foto.jpeg} + ') center/cover no-repeat;'">
+        <div class="left-content">
+            <h1>Welcome Back 👋</h1>
+            <p>
+                Senang melihatmu kembali. Masuk ke akunmu dan lanjutkan perjalanan
+                menuju hal-hal hebat hari ini.
+            </p>
+
+            <div class="quote-box">
+                “Sama aku dicuekin, sama yang lain kamu ajak jalan jalan, ngapain? ”
+            </div>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right">
+        <div class="form-box">
+
+            <div class="logo">A</div>
+
+            <h2>Login</h2>
+            <p class="sub">Silakan masuk menggunakan username dan password kamu</p>
+
+            <div th:if="${error}" class="error" th:text="${error}"></div>
+
+            <form th:action="@{/login}" method="post">
+
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" name="username" placeholder="Masukkan username" required autofocus>
+                </div>
+
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Masukkan password" required>
+                </div>
+
+                <button type="submit">Masuk Sekarang</button>
+
+            </form>
+
+            <div class="footer-text">
+                © 20230140098 | Aku Website
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
